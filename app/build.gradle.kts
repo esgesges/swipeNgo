@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.blurview)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
+    implementation(libs.coil)
     testImplementation(libs.junit)
 
 }

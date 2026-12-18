@@ -19,13 +19,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <FrameLayout
-            android:id="@+id/pfpContainer"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:background="@drawable/profile_pic"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="20dp" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/pfpContainer"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:background="@drawable/profile_pic"
+                android:clickable="true"
+                android:focusable="true"
+                tools:layout_editor_absoluteX="20dp"
+                tools:layout_editor_absoluteY="20dp">
+
+                <ImageView
+                    android:id="@+id/pfpImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Foto profilo"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/changePicBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:text="Cambia foto"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/profileName"

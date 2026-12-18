@@ -31,6 +31,14 @@ Kotlin Android app (Jetpack Compose Material3 theme + XML layouts/ViewBinding). 
 - Google Maps API key: hardcoded in `AndroidManifest.xml` (`com.google.android.geo.API_KEY`) and in `MainActivity`/`addActivity` for Places init. If you rotate/restrict the key, all three places must change.
 - Known debt (do not silently refactor, but don't add to it either): plaintext password cached in SharedPreferences, no error/loading states, mixed XML+Compose paradigms.
 
+## Profile pictures (added 2026-12-18)
+
+- Flow: pick image (Photo Picker) → `ProfileActivity.compressImage()` subsampled decode + JPEG q80 (max 1024px) → multipart `POST /uploadprofilepic` (`userId` text part + `photo` file part) → worker stores in R2 key `users/<userId>` and writes the key to `User.profile_pic` (D1 `placesdb`).
+- Display: Coil (`io.coil-kt:coil` 2.7.0, added to version catalog) loads `GET /profilepic/<userId>` from the worker into `pfpImage` (ImageView inside `pfpContainer` FrameLayout in `activity_profile.xml`). The black rounded `profile_pic` drawable remains as the container background = placeholder when no picture is set (404 → Coil shows nothing, background stays).
+- After successful upload the app reloads with a `?t=<timestamp>` cache-buster (worker sends `Cache-Control: max-age=3600`).
+- Worker enforces: multipart form, `image/*` content type, ≤ 2 MB. Keep both sides in sync if limits change.
+- D1 schema note: table is `User` (`Id, nome, cognome, email, password, profile_pic`) in database `placesdb` (binding `DB`). There is no separate "barbone" table or view in the live DB — verified via `sqlite_master` 2026-12-18.
+
 ## Workflow
 
 - Repo is private; push via `origin` (auth is already wired in the remote/credential setup — don't print or modify it).

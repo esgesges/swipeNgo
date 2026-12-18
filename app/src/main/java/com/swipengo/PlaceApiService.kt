@@ -1,12 +1,16 @@
 package com.swipengo
 
 import com.google.gson.annotations.SerializedName
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 
 data class PlaceRequest(
     val name: String,
@@ -112,6 +116,13 @@ data class UserInfoResponse(
 interface PlaceApiService {
     @GET("events")
     fun getPlaces(): Call<List<PlaceResponse>> // Restituisce un array diretto [...]
+
+    @Multipart
+    @POST("uploadprofilepic")
+    fun uploadProfilePic(
+        @Part("userId") userId: RequestBody,
+        @Part photo: MultipartBody.Part
+    ): Call<response>
 
     @POST("addevent")
     fun addPlace(@Body place: PlaceRequest): Call<Void>
