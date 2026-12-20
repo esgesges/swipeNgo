@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -45,7 +46,14 @@ class swipeActivity : AppCompatActivity(), CardStackListener {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         cardStackView = findViewById(R.id.card_stack_view)
         manager = CardStackLayoutManager(this, this)
-        
+
+        // Torna alla mappa (MainActivity resta nello stack, la mappa non viene ricreata)
+        val mapBtn = findViewById<Button>(R.id.mapBtn)
+        mapBtn.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.fade_in, R.anim.no_fade)
+        }
+
         cardStackView.layoutManager = manager
         cardStackView.adapter = adapter
         
