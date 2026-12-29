@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -58,8 +59,7 @@ class ProfileActivity : AppCompatActivity() {
             pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
         changePicBtn.setOnClickListener { openPicker() }
-        findViewById<Button>(R.id.pfpContainer).setOnClickListener { openPicker() }
-
+        findViewById<FrameLayout>(R.id.pfpContainer).setOnClickListener { openPicker() }
         logoutBtn.setOnClickListener {
             prefsEditor.putString("name", "")
             prefsEditor.putString("surname", "")
